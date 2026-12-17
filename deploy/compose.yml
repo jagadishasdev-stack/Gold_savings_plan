@@ -1,0 +1,70 @@
+name: gold-savings-production
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gold
+      POSTGRES_DB: gold_savings
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U gold -d gold_savings']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  migrate:
+    build:
+      context: ../backend
+      target: migrations
+    environment:
+      DATABASE_URL: postgresql://gold:${DB_PASSWORD:?Set DB_PASSWORD}@db:5432/gold_savings?schema=public
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build: ../backend
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://gold:${DB_PASSWORD:?Set DB_PASSWORD}@db:5432/gold_savings?schema=public
+      APP_PUBLIC_URL: https://${DOMAIN:?Set DOMAIN}
+      CORS_ORIGINS: https://${DOMAIN:?Set DOMAIN}
+    depends_on:
+      db: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    volumes: [uploads:/app/uploads, exports:/app/storage/exports]
+    healthcheck:
+      test: [CMD, node, -e, 'fetch("http://localhost:4000/api/health").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))']
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+  web:
+    build:
+      context: ../frontend
+      args:
+        VITE_STORE_ID: ${STORE_ID:?Set STORE_ID}
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+      TLS_EMAIL: ${TLS_EMAIL:?Set TLS_EMAIL}
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    depends_on: [web]
+volumes:
+  database:
+  uploads:
+  exports:
+  certificates:
+  caddy_config:

@@ -1,0 +1,47 @@
+# Local full-stack run: docker compose up --build
+# Uses development defaults — do NOT use these secrets in production.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gold_savings
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: ./backend
+      target: migrations
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/gold_savings?schema=public
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    env_file: ./backend/.env.example
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/gold_savings?schema=public
+      CORS_ORIGINS: http://localhost:8080
+    ports: ["4000:4000"]
+    volumes: [uploads:/app/uploads, exports:/app/storage/exports]
+
+  web:
+    build: ./frontend
+    depends_on: [api]
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  uploads:
+  exports:

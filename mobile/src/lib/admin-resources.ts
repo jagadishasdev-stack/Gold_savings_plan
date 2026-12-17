@@ -1,0 +1,17 @@
+export const resources: Record<string,{title:string;path:string;permission:string;detail?:string}> = {
+  customers:{title:'Customers',path:'/customers',permission:'customers.read',detail:'/customers/'},
+  schemes:{title:'Schemes',path:'/schemes',permission:'schemes.read',detail:'/schemes/'},
+  enrollments:{title:'Enrollments',path:'/enrollments',permission:'enrollments.read',detail:'/enrollments/'},
+  installments:{title:'Installments',path:'/installments',permission:'installments.read'},
+  payments:{title:'Payments',path:'/payments',permission:'payments.read',detail:'/payments/'},
+  orders:{title:'Jewellery orders',path:'/admin/orders',permission:'orders.read',detail:'/admin/orders/'},
+  products:{title:'Products',path:'/admin/products',permission:'products.read',detail:'/admin/products/'},
+  inventory:{title:'Inventory',path:'/admin/inventory',permission:'inventory.manage'},
+  redemptions:{title:'Redemptions',path:'/redemptions',permission:'redemptions.read'},
+  users:{title:'Admins & staff',path:'/users',permission:'users.read'},
+  branches:{title:'Branches',path:'/branches',permission:'branches.read',detail:'/branches/'},
+  audit:{title:'Admin activity',path:'/audit-logs',permission:'audit_logs.read'},
+  support:{title:'Support requests',path:'/support-requests',permission:'support.manage'},
+  offers:{title:'Offers',path:'/offers',permission:'offers.read'},
+  notifications:{title:'Notifications',path:'/notifications/admin',permission:'notifications.read'},
+};

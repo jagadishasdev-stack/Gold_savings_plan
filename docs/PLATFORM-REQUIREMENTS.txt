@@ -1,0 +1,2604 @@
+You are working on an existing GOLD JEWELLERY SAVINGS application.
+
+Your task is to take the existing codebase and complete it into a production-ready, premium, scalable GOLD SAVINGS PLATFORM for a jewellery company.
+
+DO NOT blindly rebuild the project.
+
+FIRST inspect the entire existing repository and understand:
+
+* Current frontend architecture
+* Current backend architecture
+* Current database schema
+* Existing authentication
+* Existing customer screens
+* Existing admin screens
+* Existing APIs
+* Existing payment integration
+* Existing scheme logic
+* Existing ecommerce functionality
+* Existing reports
+* Existing configuration system
+* Existing reusable components
+* Existing environment variables
+* Existing migrations
+* Existing tests
+
+Then identify:
+
+1. Already completed features
+2. Partially completed features
+3. Broken features
+4. Missing features
+5. Features that need architectural improvement
+
+Preserve working functionality.
+
+Do not unnecessarily rewrite working code.
+
+Implement only what is required to reach the final architecture described below.
+
+============================================================
+
+1. FINAL PRODUCT
+   ============================================================
+
+Build a complete:
+
+PREMIUM GOLD JEWELLERY SAVINGS PLATFORM
+
+with three major systems:
+
+A. CUSTOMER GOLD SAVINGS APP
+
+B. FAMILY GOLD SAVINGS SYSTEM
+
+C. COMPLETE ADMIN CONTROL PANEL
+
+D. JEWELLERY ECOMMERCE SYSTEM
+
+The application must feel like a real commercial jewellery product, not a demo or CRUD application.
+
+============================================================
+2. TECHNOLOGY
+=============
+
+Frontend:
+
+React
+Vite
+TypeScript
+Tailwind CSS
+shadcn/ui
+React Router
+TanStack Query
+React Hook Form
+Zod
+Axios
+Lucide React
+Recharts
+Framer Motion
+
+Backend:
+
+NestJS
+TypeScript
+Prisma
+PostgreSQL
+REST APIs
+Swagger/OpenAPI
+JWT
+Refresh tokens
+RBAC
+
+Architecture:
+
+Feature-based frontend
+Modular NestJS backend
+Relational PostgreSQL database
+Strong transaction integrity
+Multi-tenant ready
+
+============================================================
+3. CORE BUSINESS PRINCIPLE
+==========================
+
+This application is NOT just a payment application.
+
+It is a:
+
+GOLD SAVINGS
++
+FAMILY SAVINGS
++
+JEWELLERY SHOPPING
++
+CUSTOMER RELATIONSHIP
++
+ADMIN BUSINESS MANAGEMENT
+
+platform.
+
+The customer should be able to save through:
+
+Individual Savings Scheme
+
+OR
+
+Family Savings Scheme
+
+and eventually use the accumulated savings according to the configured scheme rules.
+
+============================================================
+4. CUSTOMER AUTHENTICATION
+==========================
+
+Customer login:
+
+Mobile Number
+OTP
+
+Registration:
+
+Name
+Mobile
+Email optional
+PIN code optional
+
+Support:
+
+OTP resend
+OTP expiry
+Invalid OTP
+Too many attempts
+Account blocking
+Logout
+Refresh session
+
+Customer should NOT need a password for normal login.
+
+============================================================
+5. CUSTOMER HOME
+================
+
+Create a premium jewellery dashboard.
+
+Show:
+
+Welcome [Customer Name]
+
+Total Savings
+
+Active Scheme
+
+Next Installment
+
+Savings Progress
+
+Current Gold Rate
+
+Family Savings if applicable
+
+Quick actions:
+
+START SAVINGS
+PAY INSTALLMENT
+MY SAVINGS
+FAMILY SAVINGS
+SHOP
+TRANSACTIONS
+
+All sections must be dynamically controlled from Admin App Configuration.
+
+============================================================
+6. INDIVIDUAL GOLD SAVINGS
+==========================
+
+Customer can:
+
+View schemes
+View scheme details
+Join scheme
+Pay installment
+View progress
+View ledger
+View payments
+View receipts
+View maturity
+Request redemption
+View benefits
+
+Every scheme must be configurable from Admin.
+
+Scheme configuration should support:
+
+Name
+Description
+Duration
+Installment amount
+Frequency
+Minimum amount
+Maximum amount
+Benefits
+Terms
+Eligibility
+Maturity rules
+Gift rules
+Branch availability
+Customer visibility
+
+============================================================
+7. IMPORTANT: FLEXIBLE CONTRIBUTION MODEL
+=========================================
+
+Do not assume every scheme requires exactly one fixed monthly payment.
+
+Support scheme contribution models:
+
+FIXED_INSTALLMENT
+
+FLEXIBLE_CONTRIBUTION
+
+ONE_TIME
+
+RECURRING
+
+FAMILY_SHARED
+
+Admin should configure the contribution model.
+
+For FLEXIBLE_CONTRIBUTION:
+
+Customer can contribute whenever they have money.
+
+Example:
+
+₹1,000 today
+₹3,000 next week
+₹2,000 next month
+
+All contributions accumulate toward the same savings goal.
+
+Do not artificially restrict contributions to one payment per month unless the scheme configuration explicitly requires it.
+
+============================================================
+8. FAMILY GOLD SAVINGS — MAJOR FEATURE
+======================================
+
+Create a completely new FAMILY GOLD SAVINGS system.
+
+The concept:
+
+One family creates a FAMILY GROUP.
+
+Multiple family members join the group.
+
+Any authorized family member can contribute.
+
+All contributions accumulate into the same family savings scheme.
+
+Every individual contribution remains separately identifiable.
+
+============================================================
+9. FAMILY SCHEME CREATION
+=========================
+
+Customer selects:
+
+START FAMILY GOLD SAVINGS
+
+Then:
+
+SELECT FAMILY TYPE
+
+Option 1:
+
+JOINT FAMILY
+
+Option 2:
+
+NUCLEAR / IMMEDIATE FAMILY
+
+Use a better customer-friendly label if necessary.
+
+Do not assume family structure has any legal meaning.
+
+This selection is a business categorization for the savings group.
+
+Show explanation:
+
+"Choose the family type that best describes your savings group."
+
+============================================================
+10. FAMILY GROUP CREATION
+=========================
+
+After selecting family type:
+
+Create a unique:
+
+FAMILY GROUP ID
+
+Example:
+
+FAM-2026-8X7K42
+
+Also create a secure invitation mechanism.
+
+Family group fields:
+
+family_group_id
+family_name
+family_type
+created_by
+created_at
+status
+scheme_id
+branch_id
+tenant_id
+
+Statuses:
+
+ACTIVE
+PAUSED
+COMPLETED
+CANCELLED
+EXPIRED
+
+============================================================
+11. FAMILY GROUP NAME
+=====================
+
+Allow:
+
+Family Name
+
+Example:
+
+"Rajesh Family"
+
+or
+
+"Sharma Family Gold Savings"
+
+This is display-only and should not be treated as legal identity.
+
+============================================================
+12. FAMILY MEMBER MANAGEMENT
+============================
+
+Family creator becomes:
+
+FAMILY OWNER
+
+Owner can invite members.
+
+Family members have roles:
+
+OWNER
+MEMBER
+
+Future-ready role:
+
+MANAGER
+
+Each member has:
+
+Customer ID
+Name
+Mobile
+Role
+Joined date
+Status
+
+Member statuses:
+
+INVITED
+ACTIVE
+REMOVED
+LEFT
+
+============================================================
+13. FAMILY INVITATION
+=====================
+
+Allow family owner to invite members.
+
+Possible invitation methods:
+
+Mobile number
+Invite code
+Share link
+QR code
+
+Generate secure invitation token.
+
+Invitation:
+
+"Join our Family Gold Savings Group"
+
+The invited customer can:
+
+Accept
+Reject
+
+If the mobile number already belongs to an existing customer:
+
+Attach the customer account to the family group after acceptance.
+
+Do NOT create duplicate customer accounts.
+
+============================================================
+14. FAMILY MEMBER LIMIT
+=======================
+
+Admin should configure maximum family members.
+
+Example:
+
+Minimum:
+2
+
+Maximum:
+10
+
+Do not hardcode the limit.
+
+Admin can configure:
+
+Minimum family members
+Maximum family members
+
+============================================================
+15. FAMILY SAVINGS CONTRIBUTIONS
+================================
+
+This is the most important family feature.
+
+ANY ACTIVE FAMILY MEMBER can contribute to the FAMILY GROUP.
+
+Example:
+
+Family Group:
+
+FAM-2026-8X7K42
+
+Members:
+
+Father
+Mother
+Son
+Daughter
+
+Contributions:
+
+Father → ₹5,000
+Mother → ₹3,000
+Son → ₹2,000
+Daughter → ₹1,500
+
+Family total:
+
+₹11,500
+
+All contributions accumulate into:
+
+ONE FAMILY SAVINGS BALANCE
+
+============================================================
+16. ALTERNATIVE CONTRIBUTION METHODS
+====================================
+
+Support:
+
+Member pays individually
+
+OR
+
+Multiple members contribute at different times
+
+OR
+
+Multiple members contribute on the same day
+
+OR
+
+Same member contributes multiple times
+
+OR
+
+Flexible contribution amount
+
+Example:
+
+Father:
+₹5,000
+
+Mother:
+₹2,000
+
+Father again:
+₹1,000
+
+Son:
+₹3,000
+
+All accumulate into the same family scheme.
+
+============================================================
+17. FAMILY LEDGER
+=================
+
+Create two levels of ledger.
+
+LEVEL 1:
+
+Family Ledger
+
+Shows total family activity.
+
+LEVEL 2:
+
+Member Contribution Ledger
+
+Shows exactly who contributed.
+
+Example:
+
+FAMILY TOTAL
+
+Total Saved:
+₹35,000
+
+Transactions:
+
+01 Oct
+Father
+₹5,000
+
+03 Oct
+Mother
+₹3,000
+
+05 Oct
+Son
+₹2,000
+
+07 Oct
+Father
+₹5,000
+
+The system must NEVER merge member transactions in a way that loses contributor identity.
+
+============================================================
+18. FAMILY DASHBOARD
+====================
+
+Create a premium family dashboard.
+
+Show:
+
+Family Name
+
+Family Group ID
+
+Family Type
+
+Total Family Savings
+
+Family Progress
+
+Active Members
+
+Total Contributions
+
+Current Gold Value where applicable
+
+Next milestone
+
+Recent contributions
+
+Family members
+
+Primary CTA:
+
+CONTRIBUTE NOW
+
+Secondary:
+
+VIEW FAMILY LEDGER
+
+MANAGE FAMILY
+
+INVITE MEMBER
+
+============================================================
+19. FAMILY CONTRIBUTION SCREEN
+==============================
+
+When a member selects:
+
+CONTRIBUTE NOW
+
+Show:
+
+Family Name
+Family Group ID
+Scheme Name
+
+Amount input
+
+Examples:
+
+₹500
+₹1,000
+₹2,000
+₹5,000
+Custom Amount
+
+Then:
+
+PAY NOW
+
+After payment:
+
+Payment verified
+Contribution created
+Family balance updated
+Member ledger updated
+Family ledger updated
+Gift eligibility evaluated
+Notification generated if applicable
+
+============================================================
+20. FAMILY PAYMENT SECURITY
+===========================
+
+NEVER trust the frontend payment success state.
+
+Payment flow:
+
+Create payment order
+↓
+Customer pays
+↓
+Payment gateway callback/webhook
+↓
+Verify gateway signature
+↓
+Verify payment
+↓
+Check idempotency
+↓
+Create contribution
+↓
+Create financial ledger entry
+↓
+Update family aggregate
+↓
+Evaluate gift eligibility
+↓
+Create notification
+↓
+Generate receipt
+
+Use database transactions where appropriate.
+
+============================================================
+21. FAMILY GIFT / REWARD SYSTEM
+===============================
+
+Create a configurable:
+
+FAMILY GIFT & REWARD ENGINE
+
+This is an important differentiator.
+
+Admin can create gifts/rewards for family savings.
+
+Examples:
+
+Monthly gift
+Contribution milestone gift
+Festival gift
+Membership anniversary gift
+Scheme completion gift
+Special promotional gift
+
+============================================================
+22. ADMIN GIFT CONFIGURATION
+============================
+
+Admin can enable/disable gifts.
+
+Example:
+
+FAMILY SAVINGS GIFTS
+
+Enable:
+ON
+
+Monthly Gift:
+ON
+
+Contribution Gift:
+ON
+
+Festival Gift:
+OFF
+
+Maturity Gift:
+ON
+
+Admin can decide what gift is active.
+
+============================================================
+23. GIFT RULES
+==============
+
+Gift rules should be configurable.
+
+Examples:
+
+After every successful monthly contribution:
+Gift A
+
+After family contributes ₹10,000:
+Gift B
+
+After family contributes ₹25,000:
+Gift C
+
+After 3 consecutive months:
+Gift D
+
+At scheme maturity:
+Gift E
+
+During festival:
+Gift F
+
+Do not hardcode these rules.
+
+Create a configurable reward rule engine.
+
+============================================================
+24. GIFT TYPES
+==============
+
+Support:
+
+PHYSICAL_GIFT
+
+DIGITAL_COUPON
+
+DISCOUNT
+
+JEWELLERY_BENEFIT
+
+BONUS_BENEFIT
+
+CUSTOM_REWARD
+
+Gift fields:
+
+Gift name
+Description
+Image
+Value
+Terms
+Stock
+Eligibility
+Trigger
+Start date
+End date
+Status
+
+============================================================
+25. GIFT ELIGIBILITY
+====================
+
+Every successful contribution should be evaluated against active reward rules.
+
+Example:
+
+Family contribution:
+₹5,000
+
+Rule:
+
+"Every ₹5,000 contribution earns one gift."
+
+System creates:
+
+REWARD_EARNED
+
+Reward status:
+
+EARNED
+PENDING
+APPROVED
+FULFILLED
+EXPIRED
+CANCELLED
+
+Admin can manage fulfillment.
+
+============================================================
+26. FAMILY MONTHLY REWARD
+=========================
+
+Support monthly reward rules.
+
+Example:
+
+If family makes at least one qualifying contribution during the month:
+
+September:
+Gift eligible
+
+October:
+Gift eligible
+
+November:
+Gift eligible
+
+The rule must be configurable.
+
+Admin can define:
+
+Minimum monthly contribution
+Required number of contributions
+Required active members
+Consecutive month requirement
+
+============================================================
+27. FAMILY GIFT HISTORY
+=======================
+
+Customer:
+
+Family Rewards
+
+Show:
+
+Reward
+Reason
+Date earned
+Status
+
+Admin:
+
+Reward Management
+
+Show:
+
+Family
+Member
+Trigger
+Reward
+Date
+Status
+
+============================================================
+28. FAMILY INVITATION SECURITY
+==============================
+
+Do not allow anyone with a family ID alone to join.
+
+Use:
+
+Invitation token
+OTP verification
+Customer authentication
+
+Family owner must have appropriate permission to invite members.
+
+============================================================
+29. FAMILY MEMBER PERMISSIONS
+=============================
+
+OWNER:
+
+View family
+Invite members
+View family ledger
+Contribute
+View rewards
+Manage family settings
+
+MEMBER:
+
+View family
+Contribute
+View family ledger
+View own contribution history
+View rewards
+
+Do not allow normal members to remove the owner.
+
+============================================================
+30. FAMILY MEMBER REMOVAL
+=========================
+
+If a member leaves:
+
+Their previous contributions remain part of the family financial history.
+
+Do NOT delete historical transactions.
+
+Set member status:
+
+LEFT
+
+Historical contribution records remain immutable.
+
+============================================================
+31. FAMILY SCHEME COMPLETION
+============================
+
+When the family scheme reaches maturity:
+
+Show:
+
+Family Savings Completed
+
+Total contribution
+
+Contribution history
+
+Eligible benefits
+
+Eligible rewards
+
+Redemption options
+
+Create a controlled redemption process.
+
+============================================================
+32. FAMILY REDEMPTION
+=====================
+
+Family redemption should require configurable authorization.
+
+Possible models:
+
+OWNER_ONLY
+
+ALL_MEMBERS
+
+ADMIN_APPROVAL
+
+CONFIGURABLE
+
+Do not assume one rule for every scheme.
+
+Admin should configure the redemption authorization model.
+
+============================================================
+33. FAMILY GOLD VALUE
+=====================
+
+Do not falsely represent money as gold grams unless the business model explicitly converts contributions into gold units.
+
+Support two accounting modes:
+
+MONEY_SAVINGS
+
+GOLD_WEIGHT_ACCUMULATION
+
+Admin chooses scheme accounting mode.
+
+If GOLD_WEIGHT_ACCUMULATION:
+
+Record:
+
+Gold purity
+Rate used
+Weight credited
+
+If MONEY_SAVINGS:
+
+Record:
+
+Currency amount
+
+Never mix these values incorrectly.
+
+============================================================
+34. GOLD PRICE HISTORY
+======================
+
+Every gold conversion must retain the historical rate used at the time.
+
+Example:
+
+Contribution:
+₹5,000
+
+Gold rate:
+₹7,500/g
+
+Credited gold:
+
+0.6667g
+
+Store:
+
+amount
+rate
+purity
+calculated_weight
+rate_timestamp
+
+Never recalculate historical transactions using today's gold price.
+
+============================================================
+35. INDIVIDUAL + FAMILY SAVINGS TOGETHER
+========================================
+
+A customer can have:
+
+Individual Savings Scheme
+
+AND
+
+Family Savings Scheme
+
+at the same time.
+
+Home dashboard should show both.
+
+Example:
+
+MY SAVINGS
+
+Individual:
+₹25,000
+
+Family:
+₹40,000
+
+Combined:
+₹65,000
+
+Do not merge their financial ledgers.
+
+Keep separate accounts.
+
+============================================================
+36. ADMIN FAMILY MANAGEMENT
+===========================
+
+Add Admin:
+
+FAMILY SAVINGS
+
+Pages:
+
+Family Groups
+Family Members
+Family Contributions
+Family Ledger
+Family Rewards
+Family Redemptions
+Family Reports
+Family Settings
+
+Admin can search by:
+
+Family Group ID
+Family Name
+Member Name
+Mobile
+Scheme
+Branch
+
+============================================================
+37. ADMIN FAMILY GROUP DETAIL
+=============================
+
+Admin opens:
+
+FAM-2026-8X7K42
+
+Show:
+
+Family Name
+Family Type
+Owner
+Members
+Scheme
+Total Saved
+Total Contributions
+Last Contribution
+Maturity Date
+Rewards Earned
+Rewards Pending
+Redemption Status
+
+Tabs:
+
+Overview
+Members
+Contributions
+Ledger
+Rewards
+Redemption
+Notifications
+Audit
+
+============================================================
+38. FAMILY REPORTS
+==================
+
+Admin reports:
+
+Total Family Groups
+Active Family Groups
+New Family Groups
+Total Family Contributions
+Family Contribution Count
+Average Family Contribution
+Top Contribution Groups
+Family Reward Cost
+Pending Rewards
+Completed Family Schemes
+Family Redemptions
+
+Filters:
+
+Date
+Branch
+Scheme
+Family Type
+
+Export:
+
+CSV
+Excel
+PDF where appropriate
+
+============================================================
+39. CUSTOMER APP FEATURE CONTROL
+================================
+
+Continue using the backend-driven feature control system.
+
+Admin can enable/disable:
+
+Individual Savings
+Family Savings
+Shop
+Orders
+Gold Rates
+Offers
+Redemptions
+Rewards
+Notifications
+Referral
+Support
+Other future features
+
+If:
+
+FAMILY_SAVINGS = OFF
+
+Then:
+
+Family Savings should disappear from customer app.
+
+Backend APIs should also reject access.
+
+============================================================
+40. REFERRAL SYSTEM — FUTURE READY
+==================================
+
+Design architecture so referral functionality can later be added.
+
+Potential:
+
+Refer Family
+Refer Friend
+Referral reward
+
+Do not implement unnecessarily if it is not required now, but keep architecture extensible.
+
+============================================================
+41. ECOMMERCE
+=============
+
+Complete ecommerce system.
+
+Admin:
+
+Products
+Categories
+Collections
+Inventory
+Orders
+Offers
+Coupons
+Product visibility
+
+Customer:
+
+Shop
+Product listing
+Search
+Filters
+Product details
+Wishlist
+Cart
+Checkout
+Orders
+
+Product visibility must be admin controlled.
+
+============================================================
+42. CUSTOMER APP HOMEPAGE BUILDER
+=================================
+
+Admin can control homepage sections.
+
+Sections:
+
+Hero banner
+Savings summary
+Family savings
+Gold rates
+Active scheme
+Shop
+Featured products
+Offers
+Rewards
+Notifications
+Quick actions
+Testimonials
+Store information
+
+Admin can:
+
+Enable
+Disable
+Reorder
+
+Use drag-and-drop.
+
+============================================================
+43. CONTENT MANAGEMENT
+======================
+
+Admin can manage:
+
+Banners
+Offers
+FAQs
+Terms
+Privacy
+Refund policy
+Cancellation policy
+Scheme terms
+Family scheme terms
+Contact information
+
+============================================================
+44. ADMIN DASHBOARD
+===================
+
+Admin dashboard must include:
+
+Total Customers
+
+Active Individual Schemes
+
+Active Family Groups
+
+Today's Collection
+
+Monthly Collection
+
+Individual Savings Collection
+
+Family Savings Collection
+
+Ecommerce Sales
+
+Pending Payments
+
+Overdue Installments
+
+Pending Redemptions
+
+Pending Rewards
+
+New Orders
+
+Low Stock
+
+============================================================
+45. DAILY REPORTING
+===================
+
+Generate daily business summary.
+
+Include:
+
+New customers
+Individual enrollments
+Family groups created
+Family members joined
+Individual contributions
+Family contributions
+Total collection
+Successful payments
+Failed payments
+Refunds
+Redemptions
+Rewards earned
+Rewards fulfilled
+Ecommerce orders
+Ecommerce sales
+
+Allow:
+
+View
+Download
+Export
+Print
+
+============================================================
+46. AUTOMATIC DAILY REPORT
+==========================
+
+Create a backend report service.
+
+Every day:
+
+Generate daily summary.
+
+Store report snapshot.
+
+Admin can access historical daily reports.
+
+Do not recalculate old reports incorrectly when historical data changes.
+
+============================================================
+47. PAYMENT AND LEDGER INTEGRITY
+================================
+
+Financial records are immutable.
+
+Never:
+
+DELETE financial transactions.
+
+Never:
+
+Directly overwrite successful payment amounts.
+
+Corrections must use:
+
+Adjustment transactions.
+
+Every adjustment requires:
+
+Reason
+Admin
+Timestamp
+Audit log
+
+============================================================
+48. DATABASE MODEL
+==================
+
+Add proper relational models.
+
+Core:
+
+Tenant
+Branch
+AdminUser
+AdminRole
+AdminPermission
+Customer
+CustomerAddress
+Scheme
+SchemeBenefit
+SchemeTerm
+Enrollment
+Installment
+Payment
+PaymentOrder
+PaymentTransaction
+PaymentWebhook
+LedgerEntry
+GoldRate
+Redemption
+
+Family:
+
+FamilyGroup
+FamilyMember
+FamilyInvitation
+FamilyContribution
+FamilyLedgerEntry
+FamilyRewardRule
+FamilyReward
+FamilyRewardFulfillment
+FamilyRedemption
+
+Ecommerce:
+
+Product
+ProductImage
+ProductCategory
+ProductCollection
+Inventory
+InventoryMovement
+Cart
+CartItem
+Order
+OrderItem
+OrderAddress
+OrderStatusHistory
+
+CMS:
+
+Banner
+Offer
+HomepageSection
+AppFeature
+AppNavigation
+AppConfiguration
+Notification
+NotificationPreference
+
+System:
+
+AuditLog
+SupportRequest
+Report
+ReportExport
+
+============================================================
+49. FAMILY DATABASE RELATIONSHIPS
+=================================
+
+FamilyGroup:
+
+id
+tenant_id
+branch_id
+scheme_id
+family_group_code
+family_name
+family_type
+owner_customer_id
+status
+created_at
+updated_at
+
+FamilyMember:
+
+id
+family_group_id
+customer_id
+role
+status
+joined_at
+left_at
+
+FamilyInvitation:
+
+id
+family_group_id
+invited_by
+invitee_customer_id
+invitee_mobile
+token
+expires_at
+status
+
+FamilyContribution:
+
+id
+family_group_id
+family_member_id
+customer_id
+payment_id
+amount
+currency
+gold_purity
+gold_rate
+gold_weight
+contribution_date
+status
+
+FamilyRewardRule:
+
+id
+tenant_id
+scheme_id
+name
+trigger_type
+minimum_amount
+frequency
+required_members
+reward_id
+start_date
+end_date
+enabled
+
+FamilyReward:
+
+id
+family_group_id
+family_member_id nullable
+reward_rule_id
+reward_type
+reward_value
+earned_at
+status
+
+============================================================
+50. FAMILY TRANSACTION INTEGRITY
+================================
+
+When a family contribution succeeds:
+
+ONE DATABASE TRANSACTION should coordinate:
+
+Payment verification
++
+Family contribution
++
+Family ledger entry
++
+Gold accumulation if applicable
++
+Family balance update
++
+Reward eligibility
++
+Notification
+
+Use idempotency protection.
+
+A webhook received twice must NOT create two contributions.
+
+============================================================
+51. FAMILY BALANCE
+==================
+
+Do not rely only on a mutable balance field.
+
+The source of truth must be the financial ledger.
+
+You may maintain cached aggregate totals for performance, but they must be reconcilable against ledger entries.
+
+Create reconciliation functionality for admins.
+
+============================================================
+52. RECONCILIATION
+==================
+
+Admin should be able to run:
+
+Financial Reconciliation
+
+Compare:
+
+Payment total
+vs
+Ledger total
+vs
+Family contribution total
+vs
+Enrollment contribution total
+
+Show discrepancies.
+
+Do not automatically modify financial records.
+
+============================================================
+53. SECURITY
+============
+
+Implement:
+
+JWT
+Refresh tokens
+RBAC
+Tenant isolation
+Rate limiting
+DTO validation
+Input sanitization
+Secure headers
+Webhook signature validation
+Idempotency
+Audit logging
+Secure file upload
+Secure admin sessions
+
+Never expose payment secrets to frontend.
+
+============================================================
+54. DATA PRIVACY
+================
+
+Customers must only access:
+
+Their own customer data.
+
+Family members may access only information allowed by family permissions.
+
+A family member must NOT automatically see another member's:
+
+Private profile data
+Email
+Address
+Private payment details
+
+unless the business configuration explicitly permits it.
+
+Family financial contribution display should show:
+
+Member name
+Contribution amount
+Date
+Status
+
+without exposing unnecessary personal information.
+
+============================================================
+55. ADMIN ROLE SYSTEM
+=====================
+
+Create:
+
+SUPER_ADMIN
+TENANT_ADMIN
+BRANCH_ADMIN
+MANAGER
+STAFF
+
+Permissions:
+
+customers.*
+schemes.*
+family.*
+payments.*
+ledger.*
+ecommerce.*
+reports.*
+gold_rates.*
+notifications.*
+app_config.*
+users.*
+audit.*
+
+============================================================
+56. CUSTOMER NOTIFICATIONS
+==========================
+
+Family notifications:
+
+Family group created
+Invitation received
+Member joined
+Contribution successful
+Contribution received
+Reward earned
+Monthly reward available
+Maturity approaching
+Redemption approved
+
+Individual notifications:
+
+Payment successful
+Payment failed
+Installment reminder
+Maturity reminder
+Offer
+Gold rate update
+
+============================================================
+57. CUSTOMER EXPERIENCE
+=======================
+
+The customer should have a simple mental model:
+
+MY GOLD
+
+Individual Savings
+
+FAMILY GOLD
+
+Shared Family Savings
+
+SHOP
+
+Jewellery Shopping
+
+REWARDS
+
+Benefits and gifts
+
+TRANSACTIONS
+
+Complete history
+
+The UI must not overwhelm customers with financial complexity.
+
+============================================================
+58. FAMILY UX
+=============
+
+Recommended customer flow:
+
+Home
+
+↓
+
+Family Gold
+
+↓
+
+"Start a Family Savings Plan"
+
+↓
+
+Select Family Type
+
+Joint Family
+or
+Immediate/Nuclear Family
+
+↓
+
+Family Name
+
+↓
+
+Select Family Scheme
+
+↓
+
+Review Scheme
+
+↓
+
+Create Family
+
+↓
+
+Family Group Created
+
+↓
+
+Invite Members
+
+↓
+
+Share Invite Link / QR / Mobile Invite
+
+↓
+
+Family Dashboard
+
+↓
+
+Any Member Can Contribute
+
+↓
+
+Family Savings Accumulate
+
+↓
+
+Rewards/Gifts
+
+↓
+
+Scheme Maturity
+
+↓
+
+Redemption
+
+============================================================
+59. FAMILY GROUP QR CODE
+========================
+
+Generate a QR code for family invitation.
+
+Example:
+
+Scan QR
+
+↓
+
+Login/Register
+
+↓
+
+View Family Invitation
+
+↓
+
+Accept
+
+↓
+
+Become Family Member
+
+QR must contain a secure short-lived or revocable invitation token.
+
+Do not put sensitive financial information inside the QR code.
+
+============================================================
+60. FAMILY MILESTONES
+=====================
+
+Create optional milestone system.
+
+Examples:
+
+₹10,000
+₹25,000
+₹50,000
+₹1,00,000
+
+Admin can configure milestones.
+
+Customer sees:
+
+FAMILY MILESTONE
+
+₹42,000 / ₹50,000
+
+Progress:
+
+84%
+
+Next milestone:
+
+₹50,000
+
+Reward:
+
+Special Family Gift
+
+============================================================
+61. FAMILY ENGAGEMENT
+=====================
+
+Create optional celebration UI when a milestone is achieved.
+
+Example:
+
+"Congratulations!"
+
+"Your family has reached ₹50,000 in GOLD SAVINGS."
+
+"Your special reward has been unlocked."
+
+Keep animations elegant and premium.
+
+============================================================
+62. ADMIN REWARD INVENTORY
+==========================
+
+If physical gifts are used, admin should manage:
+
+Gift stock
+Gift SKU
+Gift image
+Gift value
+Available quantity
+Branch
+Fulfillment status
+
+Avoid allowing rewards to be earned beyond available stock unless admin explicitly permits it.
+
+============================================================
+63. REWARD FULFILLMENT
+======================
+
+Admin workflow:
+
+Reward Earned
+↓
+Pending Fulfillment
+↓
+Approved
+↓
+Prepared
+↓
+Delivered / Collected
+↓
+Fulfilled
+
+Store:
+
+Fulfilled by
+Date
+Branch
+Notes
+Proof/reference where appropriate
+
+============================================================
+64. REPORTS
+===========
+
+Build complete reporting center.
+
+Reports:
+
+Customer Report
+Individual Savings Report
+Family Savings Report
+Family Contribution Report
+Family Member Report
+Family Reward Report
+Payment Report
+Transaction Report
+Ledger Report
+Gold Accumulation Report
+Redemption Report
+Ecommerce Report
+Product Report
+Inventory Report
+Branch Report
+Daily Report
+Monthly Report
+Audit Report
+
+All reports:
+
+Search
+Filter
+Date range
+Branch
+Scheme
+Export
+
+============================================================
+65. APP FEATURE CONTROL
+=======================
+
+Every major customer feature must be configurable.
+
+Example:
+
+HOME              ON
+INDIVIDUAL SAVINGS ON
+FAMILY SAVINGS    ON
+SCHEMES           ON
+GOLD RATE         ON
+SHOP              OFF
+ORDERS            OFF
+OFFERS            ON
+REWARDS           ON
+REDEMPTION        ON
+NOTIFICATIONS     ON
+PROFILE           ON
+
+Feature disabling must affect:
+
+Navigation
+Routes
+UI
+API authorization
+
+============================================================
+66. NO HARD-CODED BUSINESS RULES
+================================
+
+Do not hardcode:
+
+Gift amounts
+Scheme duration
+Installment amount
+Family member limit
+Reward rules
+Gold rates
+Product categories
+Offers
+Feature visibility
+Branch availability
+Redemption rules
+
+These should come from database/configuration.
+
+============================================================
+67. NO FAKE DATA IN PRODUCTION
+==============================
+
+Mock data is allowed only for development seed data.
+
+Production screens must load data through APIs.
+
+Do not hardcode:
+
+₹5,000
+₹10,000
+Gold prices
+Customer names
+Product prices
+Scheme values
+
+unless they are seed/demo data.
+
+============================================================
+68. FRONTEND ARCHITECTURE
+=========================
+
+Use feature-based architecture.
+
+Customer:
+
+features/
+auth/
+dashboard/
+schemes/
+savings/
+family/
+payments/
+transactions/
+gold/
+ecommerce/
+orders/
+rewards/
+notifications/
+profile/
+
+Admin:
+
+features/admin/
+dashboard/
+customers/
+schemes/
+enrollments/
+installments/
+payments/
+ledger/
+family/
+ecommerce/
+products/
+orders/
+inventory/
+rewards/
+reports/
+gold-rates/
+notifications/
+app-config/
+users/
+roles/
+audit/
+
+============================================================
+69. BACKEND MODULES
+===================
+
+NestJS:
+
+AuthModule
+AdminAuthModule
+CustomersModule
+TenantsModule
+BranchesModule
+SchemesModule
+EnrollmentsModule
+InstallmentsModule
+PaymentsModule
+TransactionsModule
+LedgerModule
+GoldRatesModule
+FamilySavingsModule
+FamilyMembersModule
+FamilyRewardsModule
+RedemptionsModule
+ProductsModule
+CategoriesModule
+InventoryModule
+CartModule
+OrdersModule
+OffersModule
+BannersModule
+NotificationsModule
+ReportsModule
+AppConfigModule
+UsersModule
+RolesModule
+AuditLogsModule
+SupportModule
+
+============================================================
+70. TESTING
+===========
+
+Write tests for critical workflows.
+
+Especially:
+
+Customer OTP
+
+Admin login
+
+RBAC
+
+Tenant isolation
+
+Create scheme
+
+Individual enrollment
+
+Individual payment
+
+Family creation
+
+Family invitation
+
+Family member acceptance
+
+Family contribution
+
+Multiple member contributions
+
+Concurrent family payments
+
+Duplicate payment webhook
+
+Reward eligibility
+
+Monthly reward
+
+Family maturity
+
+Redemption
+
+Product creation
+
+Order creation
+
+Feature disabling
+
+Disabled API access
+
+Financial reconciliation
+
+============================================================
+71. CONCURRENCY
+===============
+
+Family savings can receive multiple contributions simultaneously.
+
+Example:
+
+Father pays at 10:01:01
+Mother pays at 10:01:02
+Son pays at 10:01:03
+
+The database must correctly process all contributions.
+
+Do not use unsafe read-modify-write balance logic.
+
+Use:
+
+Database transactions
+Proper isolation
+Atomic updates
+Unique constraints
+Idempotency
+
+============================================================
+72. IDEMPOTENCY
+===============
+
+Every payment operation must have an idempotency strategy.
+
+Unique gateway transaction ID.
+
+Unique payment reference.
+
+Unique webhook event ID.
+
+Duplicate webhook:
+
+DO NOT create duplicate:
+
+Payment
+Contribution
+Ledger entry
+Reward
+
+============================================================
+73. FINANCIAL PRECISION
+=======================
+
+Money:
+
+PostgreSQL NUMERIC/DECIMAL.
+
+Gold weight:
+
+Use appropriate decimal precision.
+
+Never use JavaScript floating-point arithmetic for financial calculations without controlled decimal handling.
+
+Historical gold rate must be stored with each gold conversion.
+
+============================================================
+74. UI DESIGN
+=============
+
+Maintain the premium design from the existing Stitch reference.
+
+Style:
+
+Luxury
+Minimal
+Elegant
+Indian jewellery
+Modern
+Trustworthy
+
+Avoid:
+
+Generic banking dashboard
+Cheap gradients
+Overuse of gold
+Excessive rounded cards
+Unnecessary animation
+
+Customer:
+
+Beautiful
+Simple
+Emotional
+Premium
+
+Admin:
+
+Professional
+Data-rich
+Fast
+Clear
+Efficient
+
+============================================================
+75. ADMIN DESIGN
+================
+
+Admin dashboard should prioritize information density without becoming cluttered.
+
+Use:
+
+Tables
+Charts
+Filters
+KPI cards
+Tabs
+Drawers
+Modals
+Search
+Bulk actions
+
+Use responsive layouts.
+
+============================================================
+76. LOADING / EMPTY / ERROR STATES
+==================================
+
+Every major page must have:
+
+Loading state
+Skeleton
+Empty state
+Error state
+Retry
+
+Examples:
+
+No family yet:
+
+"Start a Family Gold Savings Plan and save together."
+
+No contributions:
+
+"Your family's first contribution starts your shared GOLD journey."
+
+No rewards:
+
+"Your family rewards will appear here when you earn them."
+
+============================================================
+77. MOBILE FIRST
+================
+
+Customer app must be mobile-first.
+
+Admin must support desktop-first with responsive tablet support.
+
+Customer bottom navigation should be dynamically generated.
+
+Admin sidebar should be configurable.
+
+============================================================
+78. DOCUMENTATION
+=================
+
+Update README.
+
+Document:
+
+Architecture
+Database
+Environment variables
+Setup
+Migrations
+Seed
+API
+Authentication
+Admin
+Customer
+Family Savings
+Payments
+Ecommerce
+Rewards
+Reports
+Deployment
+Testing
+
+Also document the FAMILY SAVINGS BUSINESS LOGIC.
+
+============================================================
+79. MIGRATIONS
+==============
+
+Create safe Prisma migrations.
+
+DO NOT destroy existing production data.
+
+Before changing existing schema:
+
+Inspect current migrations.
+
+Create additive migrations where possible.
+
+If destructive migration is unavoidable:
+
+Do not execute destructive data loss automatically.
+
+Document migration strategy.
+
+============================================================
+80. CODE QUALITY
+================
+
+Use:
+
+Strict TypeScript
+Reusable services
+Reusable components
+Small functions
+Clear naming
+No duplicate business logic
+No giant components
+No unnecessary dependencies
+No console.log in production code
+Proper error handling
+Proper logging
+
+============================================================
+81. FINAL ACCEPTANCE CRITERIA
+=============================
+
+The application is NOT complete until all of the following work:
+
+CUSTOMER:
+
+[ ] OTP login
+[ ] Registration
+[ ] Individual savings
+[ ] Scheme browsing
+[ ] Scheme enrollment
+[ ] Payments
+[ ] Installments
+[ ] Ledger
+[ ] Transactions
+[ ] Gold rates
+[ ] Redemptions
+[ ] Notifications
+[ ] Ecommerce
+[ ] Orders
+[ ] Rewards
+[ ] Profile
+
+FAMILY:
+
+[ ] Family scheme
+[ ] Family type selection
+[ ] Family group creation
+[ ] Unique family group ID
+[ ] Family owner
+[ ] Member invitations
+[ ] QR invitation
+[ ] Member acceptance
+[ ] Multiple members
+[ ] Individual contribution tracking
+[ ] Shared family balance
+[ ] Family ledger
+[ ] Family milestones
+[ ] Family rewards
+[ ] Monthly rewards
+[ ] Gift configuration
+[ ] Reward fulfillment
+[ ] Family maturity
+[ ] Family redemption
+
+ADMIN:
+
+[ ] Secure admin login
+[ ] Dashboard
+[ ] Customers
+[ ] Customer 360
+[ ] Schemes
+[ ] Enrollments
+[ ] Installments
+[ ] Payments
+[ ] Transactions
+[ ] Ledger
+[ ] Family management
+[ ] Ecommerce
+[ ] Products
+[ ] Inventory
+[ ] Orders
+[ ] Gold rates
+[ ] Offers
+[ ] Banners
+[ ] Notifications
+[ ] Rewards
+[ ] Reports
+[ ] Daily reports
+[ ] Monthly reports
+[ ] Exports
+[ ] App feature control
+[ ] Navigation control
+[ ] Homepage control
+[ ] Content management
+[ ] Users
+[ ] Roles
+[ ] Permissions
+[ ] Audit logs
+[ ] Financial reconciliation
+
+TECHNICAL:
+
+[ ] PostgreSQL
+[ ] Prisma
+[ ] NestJS
+[ ] React
+[ ] Vite
+[ ] TypeScript
+[ ] Tailwind
+[ ] shadcn/ui
+[ ] REST APIs
+[ ] Swagger
+[ ] JWT
+[ ] RBAC
+[ ] Tenant isolation
+[ ] Payment idempotency
+[ ] Webhook verification
+[ ] Financial transactions
+[ ] Audit logging
+[ ] Automated tests
+[ ] Responsive UI
+[ ] Production build
+
+============================================================
+82. CODEX EXECUTION INSTRUCTIONS
+================================
+
+DO NOT just explain what needs to be done.
+
+Actually inspect the repository and implement the missing functionality.
+
+Work incrementally.
+
+Before modifying:
+
+1. Inspect repository
+2. Inspect package.json files
+3. Inspect Prisma schema
+4. Inspect migrations
+5. Inspect frontend routes
+6. Inspect backend modules
+7. Inspect existing API services
+8. Inspect authentication
+9. Inspect payment integration
+10. Identify completed and incomplete work
+
+Then create an implementation plan internally.
+
+Implement in logical dependency order:
+
+1. Database
+2. Backend domain logic
+3. APIs
+4. Authentication/authorization
+5. Customer UI
+6. Admin UI
+7. Family savings
+8. Rewards
+9. Ecommerce
+10. Reports
+11. App configuration
+12. Testing
+13. QA
+
+After each major implementation:
+
+Run:
+
+TypeScript checks
+Lint
+Unit tests
+Integration tests where available
+Prisma validation
+Production builds
+
+Fix errors instead of ignoring them.
+
+DO NOT leave TODO placeholders for core functionality.
+
+DO NOT create fake buttons that do nothing.
+
+DO NOT create UI without backend integration.
+
+DO NOT create backend endpoints without connecting the frontend where the feature is intended to be functional.
+
+When a feature is intentionally not implemented, document exactly why.
+
+============================================================
+83. FINAL QUALITY STANDARD
+==========================
+
+The final application should be capable of operating a real jewellery company's:
+
+GOLD SAVINGS BUSINESS
+
+FAMILY GOLD SAVINGS BUSINESS
+
+JEWELLERY ECOMMERCE BUSINESS
+
+CUSTOMER MANAGEMENT
+
+PAYMENT COLLECTION
+
+REWARD/GIFT PROGRAM
+
+REPORTING
+
+AND CUSTOMER MOBILE EXPERIENCE
+
+from one centralized Admin Panel.
+
+The final architecture must be scalable enough to support multiple jewellery companies and branches without redesigning the core system.
+
+Think like a senior product architect, senior NestJS engineer, senior React engineer, database architect, payment-system engineer and premium jewellery UX designer.
+
+Do not optimize for a quick demo.
+
+Optimize for:
+
+DATA INTEGRITY
+SECURITY
+SCALABILITY
+MAINTAINABILITY
+PREMIUM UX
+FINANCIAL CORRECTNESS
+ADMIN CONTROL
+CUSTOMER SIMPLICITY
+AND REAL-WORLD JEWELLERY BUSINESS OPERATIONS.
