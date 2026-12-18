@@ -103,13 +103,27 @@ export function loadConfig(): AppConfig {
     if (weak.some((s) => s.length < 32 || s.startsWith('change-me') || s.startsWith('dev-'))) {
       throw new Error('Refusing to start: production secrets must be strong (>= 32 chars) and not defaults');
     }
-    if (config.payments.provider === 'sandbox') {
-      throw new Error('Refusing to start: PAYMENT_PROVIDER=sandbox is not allowed in production');
+    // ALLOW_DEMO_MODE is a narrow, explicit escape hatch — ONLY for showing a
+    // deployed pilot to a client before real MSG91/Razorpay accounts exist.
+    // It relaxes exactly two checks (fake OTP, sandbox payments) and nothing
+    // else. Remove this env var before any real customer uses the deployment.
+    const demoMode = process.env.ALLOW_DEMO_MODE === 'true';
+    if (!demoMode && config.payments.provider === 'sandbox') {
+      throw new Error('Refusing to start: PAYMENT_PROVIDER=sandbox is not allowed in production (set ALLOW_DEMO_MODE=true for a pilot without real payments yet)');
     }
-    if (config.otp.provider === 'console') {
-      throw new Error('Refusing to start: OTP_PROVIDER=console is not allowed in production');
+    if (!demoMode && config.otp.provider === 'console') {
+      throw new Error('Refusing to start: OTP_PROVIDER=console is not allowed in production (set ALLOW_DEMO_MODE=true for a pilot without real SMS OTP yet)');
     }
-    config.otp.devEcho = false;
+    if (demoMode && (config.payments.provider === 'sandbox' || config.otp.provider === 'console')) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `[DEMO MODE] ALLOW_DEMO_MODE=true — running in production with` +
+        `${config.otp.provider === 'console' ? ' fake OTP (logged to the server console, not sent by SMS)' : ''}` +
+        `${config.payments.provider === 'sandbox' ? ' sandbox/fake payments' : ''}` +
+        `. This must never be used with real customers — remove ALLOW_DEMO_MODE and configure MSG91/Razorpay before going live.`
+      );
+    }
+    config.otp.devEcho = demoMode ? config.otp.devEcho : false;
     if (config.otp.devFixedCode) throw new Error('Refusing to start: OTP_DEV_FIXED_CODE must not be set in production');
     if (config.throttle.disabled) throw new Error('Refusing to start: THROTTLE_DISABLED must not be set in production');
   }
